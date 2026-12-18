@@ -5,11 +5,11 @@
 </p>
 
 <p align="center">
-  <a href="https://omxhub.github.io/x-dashboard/"><strong>🌐 Live Interactive Demo &amp; Product Showcase →</strong></a>
+  <a href="https://oatzsa.github.io/x-dashboard/"><strong>🌐 Live Interactive Demo &amp; Product Showcase →</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://omxhub.github.io/x-dashboard/">
+  <a href="https://oatzsa.github.io/x-dashboard/">
     <img src="docs/assets/x-dashboard-preview.png" alt="X Dashboard inside Hermes Desktop" width="100%" />
   </a>
 </p>
@@ -166,7 +166,7 @@ x-dashboard/
 
 ## Live Preview & Interactive Showcase
 
-Explore the live interactive demo at **[https://omxhub.github.io/x-dashboard/](https://omxhub.github.io/x-dashboard/)** (served directly from [`docs/index.html`](./docs/index.html)).
+Explore the live interactive demo at **[https://oatzsa.github.io/x-dashboard/](https://oatzsa.github.io/x-dashboard/)** (served directly from [`docs/index.html`](./docs/index.html)).
 
 ## License
 
