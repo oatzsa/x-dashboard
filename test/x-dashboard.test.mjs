@@ -70,26 +70,26 @@ const MOCK_SUMMARY_V2 = {
         id: "xurl",
         label: "xurl CLI (`xurl auth status`)",
         detected: true,
-        handle: "omx0r",
+        handle: "oatzsa",
         detail: "Linked via xurl auth status",
       },
       {
         id: "x_bearer",
         label: "X API v2 Bearer Token (`X_BEARER_TOKEN`)",
         detected: true,
-        handle: "omx0r",
+        handle: "oatzsa",
         detail: "Scoped X_BEARER_TOKEN configured",
       },
       {
         id: "public_free",
         label: "Zero-Cost Public Syndication",
         detected: true,
-        handle: "omx0r",
+        handle: "oatzsa",
         detail: "100% Free ($0.00)",
       },
     ],
-    handle: "omx0r",
-    available_handles: ["omx0r", "NousResearch"],
+    handle: "oatzsa",
+    available_handles: ["oatzsa", "NousResearch"],
     x_search_available: true,
     xurl_available: true,
     xchat_configured: true,
@@ -100,11 +100,11 @@ const MOCK_SUMMARY_V2 = {
   account: {
     ok: true,
     id: "1001",
-    username: "omx0r",
+    username: "oatzsa",
     name: "Omar 🪽",
     description: "Building autonomous AI agents on @HermesAgent #AI #Agents",
     location: "Riyadh",
-    website: "https://omxhub.com",
+    website: "https://oatz.sa",
     created_at: "2014-05-12T00:00:00Z",
     subscription_type: "Premium+",
     verified: true,
@@ -166,7 +166,7 @@ const MOCK_SUMMARY_V2 = {
     items: [
       {
         id: "m1",
-        text: "@omx0r This X Dashboard in Hermes looks incredible! Zero API key friction.",
+        text: "@oatzsa This X Dashboard in Hermes looks incredible! Zero API key friction.",
         created_at: "2026-10-23T16:00:00Z",
         author_username: "ai_builder",
         author_name: "AI Builder",
@@ -178,7 +178,7 @@ const MOCK_SUMMARY_V2 = {
       },
       {
         id: "m2",
-        text: "Testing @omx0r's Hermes plugin on Desktop!",
+        text: "Testing @oatzsa's Hermes plugin on Desktop!",
         created_at: "2026-10-23T12:15:00Z",
         author_username: "hermes_dev",
         author_name: "Hermes Dev",
@@ -365,7 +365,7 @@ test("Desktop contract and host adapter wire /x-dashboard route, sidebar.nav (or
   await desktopHost.fetchJSON("/api/plugins/x-dashboard/summary?mode=auto&refresh=false");
   await desktopHost.fetchJSON("/api/plugins/x-dashboard/config", {
     method: "POST",
-    body: JSON.stringify({ handle: "omx0r" }),
+    body: JSON.stringify({ handle: "oatzsa" }),
   });
 
   assert.equal(restCalls.length, 2);
@@ -373,7 +373,7 @@ test("Desktop contract and host adapter wire /x-dashboard route, sidebar.nav (or
   assert.equal(restCalls[1].path, "/config");
   assert.deepEqual(restCalls[1].options, {
     method: "POST",
-    body: { handle: "omx0r" },
+    body: { handle: "oatzsa" },
   });
 });
 
@@ -481,9 +481,9 @@ test("installDesktopPlugin archives existing directories and sweeps sibling .bac
 
 test("safeExternalUrl and escapeCsvCell harden external links and CSV exports", async () => {
   const { safeExternalUrl, escapeCsvCell } = await import("./.build/x-dashboard-page.mjs");
-  assert.equal(safeExternalUrl("omxhub.com"), "https://omxhub.com");
-  assert.equal(safeExternalUrl("https://x.com/omx0r"), "https://x.com/omx0r");
-  assert.equal(safeExternalUrl("javascript:alert(1)", "https://x.com/omx0r"), "https://x.com/omx0r");
+  assert.equal(safeExternalUrl("oatz.sa"), "https://oatz.sa");
+  assert.equal(safeExternalUrl("https://x.com/oatzsa"), "https://x.com/oatzsa");
+  assert.equal(safeExternalUrl("javascript:alert(1)", "https://x.com/oatzsa"), "https://x.com/oatzsa");
   assert.equal(safeExternalUrl("javascript:alert(1)"), null);
   const crlf = String.fromCharCode(13, 10);
   assert.equal(escapeCsvCell(`=cmd|' /C calc'!A0${crlf}line2`), `"'=cmd|' /C calc'!A0 line2"`);
@@ -658,7 +658,7 @@ test("Xenia UI polish: single-X header title, 3x2 KPI grid, Premium+ badge forma
 
 test("Detected handle pills render even for a single handle, support removing with x, and unhide when manually switched", async () => {
   const singleHandleSummary = structuredClone(MOCK_SUMMARY_V2);
-  singleHandleSummary.status.available_handles = ["omx0r", "NousResearch"];
+  singleHandleSummary.status.available_handles = ["oatzsa", "NousResearch"];
   singleHandleSummary.status.hidden_handles = [];
   const configPayloads = [];
 
@@ -695,28 +695,28 @@ test("Detected handle pills render even for a single handle, support removing wi
   });
   await settle(25);
 
-  const removeOmxBtn = container.querySelector('[data-testid="xd-remove-handle-omx0r"]');
-  assert.ok(removeOmxBtn, "must render remove button on @omx0r detected pill");
+  const removeHandleBtn = container.querySelector('[data-testid="xd-remove-handle-oatzsa"]');
+  assert.ok(removeHandleBtn, "must render remove button on @oatzsa detected pill");
 
   await act(async () => {
-    removeOmxBtn.click();
+    removeHandleBtn.click();
     await settle(25);
   });
 
   assert.ok(
-    configPayloads.some((p) => Array.isArray(p.hidden_handles) && p.hidden_handles.includes("omx0r")),
+    configPayloads.some((p) => Array.isArray(p.hidden_handles) && p.hidden_handles.includes("oatzsa")),
     "clicking remove must persist hidden_handles to backend config",
   );
   // Even with only 1 remaining handle (@NousResearch), the detected pill must still render
   const remainingPill = container.querySelector('[data-testid="xd-detected-handle-NousResearch"]');
   assert.ok(remainingPill, "single remaining handle pill must still be visible");
 
-  // Manually switching back to @omx0r via form submit must unhide it
+  // Manually switching back to @oatzsa via form submit must unhide it
   const input = container.querySelector('[data-testid="xd-handle-input"]');
   const form = input.closest("form");
   await act(async () => {
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-    setter.call(input, "@omx0r");
+    setter.call(input, "@oatzsa");
     input.dispatchEvent(new window.Event("input", { bubbles: true }));
     input.dispatchEvent(new window.Event("change", { bubbles: true }));
   });
@@ -725,8 +725,8 @@ test("Detected handle pills render even for a single handle, support removing wi
     await settle(25);
   });
 
-  const restoredPill = container.querySelector('[data-testid="xd-detected-handle-omx0r"]');
-  assert.ok(restoredPill, "manually switching to @omx0r must unhide and restore its detected pill");
+  const restoredPill = container.querySelector('[data-testid="xd-detected-handle-oatzsa"]');
+  assert.ok(restoredPill, "manually switching to @oatzsa must unhide and restore its detected pill");
 
   act(() => {
     root.unmount();

@@ -62,7 +62,7 @@ When X Dashboard loads, the backend (`dashboard/plugin_api.py`) resolves your ac
 In the Hermes Web Dashboard, open **Plugins → Install from GitHub / Git URL** and paste:
 
 ```text
-omxhub/x-dashboard
+oatzsa/x-dashboard
 ```
 
 Leave **"Enable after install"** on and click **Install**. Hermes clones the repo into `plugins/x-dashboard`, mounts `/api/plugins/x-dashboard/*`, and adds the **X Dashboard** tab automatically.
@@ -70,7 +70,7 @@ Leave **"Enable after install"** on and click **Install**. Hermes clones the rep
 ### Option B — From the Hermes CLI
 
 ```bash
-hermes plugins install omxhub/x-dashboard --enable
+hermes plugins install oatzsa/x-dashboard --enable
 ```
 
 ### Option C — Hermes Desktop Native Plugin
@@ -80,14 +80,14 @@ Hermes Desktop has its own native plugin runtime (`desktop-plugins/x-dashboard`)
 **Linux / macOS:**
 
 ```bash
-hermes plugins install omxhub/x-dashboard --enable
+hermes plugins install oatzsa/x-dashboard --enable
 node "${HERMES_HOME:-$HOME/.hermes}/plugins/x-dashboard/scripts/install-desktop.mjs"
 ```
 
 **Windows (PowerShell):**
 
 ```powershell
-hermes plugins install omxhub/x-dashboard --enable
+hermes plugins install oatzsa/x-dashboard --enable
 $HermesHome = if ($env:HERMES_HOME) { $env:HERMES_HOME } else { Join-Path $env:LOCALAPPDATA "hermes" }
 node (Join-Path $HermesHome "plugins\x-dashboard\scripts\install-desktop.mjs")
 ```

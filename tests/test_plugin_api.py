@@ -52,9 +52,9 @@ SAMPLE_XURL_STATUS = """\
       oauth1: –
       bearer: –
 
-▸ omx0r-xurl  [client_id: super_secret_client_id]
+▸ oatzsa-xurl  [client_id: super_secret_client_id]
       redirect_uri: http://localhost:8080/callback  [built-in default]
-    ▸ oauth2: omx0r
+    ▸ oauth2: oatzsa
       oauth1: –
       bearer: ✓
 """
@@ -63,7 +63,7 @@ SAMPLE_FX_PROFILE = {
     "code": 200,
     "message": "OK",
     "user": {
-        "screen_name": "omx0r",
+        "screen_name": "oatzsa",
         "id": "146497881",
         "name": "Omar 🪽",
         "description": "Airport worker running AI agents that build my products.",
@@ -76,7 +76,7 @@ SAMPLE_FX_PROFILE = {
         "banner_url": "https://pbs.twimg.com/profile_banners/146497881/1790292770",
         "avatar_url": "https://pbs.twimg.com/profile_images/2108594027209576448/Pq0merQq_normal.jpg",
         "joined": "Fri May 21 15:45:12 +0000 2010",
-        "website": {"url": "http://omxhub.com", "display_url": "omxhub.com"},
+        "website": {"url": "http://oatz.sa", "display_url": "oatz.sa"},
         "verification": {"verified": True, "type": "BLUE"},
     },
 }
@@ -86,7 +86,7 @@ SAMPLE_FX_TWEET = {
     "message": "OK",
     "tweet": {
         "id": "2113318190021214360",
-        "url": "https://x.com/omx0r/status/2113318190021214360",
+        "url": "https://x.com/oatzsa/status/2113318190021214360",
         "text": "My AI bots have more friends than me 😅 #HermesAgent @NousResearch",
         "created_at": "Thu Oct 22 17:14:54 +0000 2026",
         "created_timestamp": 1792689294,
@@ -98,7 +98,7 @@ SAMPLE_FX_TWEET = {
         "bookmarks": 5,
         "lang": "en",
         "author": {
-            "screen_name": "omx0r",
+            "screen_name": "oatzsa",
             "name": "Omar 🪽",
             "followers": 690,
         },
@@ -119,7 +119,7 @@ SAMPLE_FX_MENTION = {
     "tweet": {
         "id": "2113790708091851007",
         "url": "https://x.com/OscarElevenFit/status/2113790708091851007",
-        "text": "@omx0r Hahaha what could be more gamer than dying in a souls game",
+        "text": "@oatzsa Hahaha what could be more gamer than dying in a souls game",
         "created_at": "Sat Oct 24 00:32:00 +0000 2026",
         "created_timestamp": 1792801920,
         "views": 25,
@@ -161,9 +161,9 @@ class PluginApiTestCase(unittest.TestCase):
 
     def test_parse_xurl_auth_status(self) -> None:
         parsed = plugin_api._parse_xurl_auth_status(SAMPLE_XURL_STATUS)
-        self.assertEqual(parsed["primary_handle"], "omx0r")
-        self.assertEqual(parsed["default_app"], "omx0r-xurl")
-        self.assertIn("omx0r", parsed["handles"])
+        self.assertEqual(parsed["primary_handle"], "oatzsa")
+        self.assertEqual(parsed["default_app"], "oatzsa-xurl")
+        self.assertIn("oatzsa", parsed["handles"])
         self.assertTrue(parsed["has_bearer"])
 
     def test_scrub_secrets_removes_sensitive_fields_and_bearers(self) -> None:
@@ -192,17 +192,17 @@ class PluginApiTestCase(unittest.TestCase):
     ) -> None:
         mock_xurl.return_value = {
             "available": True,
-            "apps": [{"name": "omx0r-xurl", "is_default": True, "oauth2_handle": "omx0r"}],
-            "default_app": "omx0r-xurl",
-            "handles": ["omx0r"],
-            "primary_handle": "omx0r",
+            "apps": [{"name": "oatzsa-xurl", "is_default": True, "oauth2_handle": "oatzsa"}],
+            "default_app": "oatzsa-xurl",
+            "handles": ["oatzsa"],
+            "primary_handle": "oatzsa",
             "has_bearer": False,
         }
         status = plugin_api.status()
         self.assertTrue(status["ok"])
         self.assertTrue(status["connected"])
         self.assertTrue(status["auto_linked"])
-        self.assertEqual(status["handle"], "omx0r")
+        self.assertEqual(status["handle"], "oatzsa")
         self.assertEqual(status["active_source"], "xurl")
         self.assertEqual(status["cost_policy"], "zero_cost_free_default")
         self.assertFalse(status["x_search_enabled"])
@@ -216,8 +216,8 @@ class PluginApiTestCase(unittest.TestCase):
             "available": True,
             "apps": [],
             "default_app": None,
-            "handles": ["omx0r"],
-            "primary_handle": "omx0r",
+            "handles": ["oatzsa"],
+            "primary_handle": "oatzsa",
             "has_bearer": False,
         }
         res = plugin_api.update_config(
@@ -248,10 +248,10 @@ class PluginApiTestCase(unittest.TestCase):
     ) -> None:
         mock_xurl.return_value = {
             "available": True,
-            "apps": [{"name": "omx0r-xurl", "is_default": True, "oauth2_handle": "omx0r"}],
-            "default_app": "omx0r-xurl",
-            "handles": ["omx0r"],
-            "primary_handle": "omx0r",
+            "apps": [{"name": "oatzsa-xurl", "is_default": True, "oauth2_handle": "oatzsa"}],
+            "default_app": "oatzsa-xurl",
+            "handles": ["oatzsa"],
+            "primary_handle": "oatzsa",
             "has_bearer": False,
         }
         def fake_xsearch(query: str, **_kwargs):
@@ -261,7 +261,7 @@ class PluginApiTestCase(unittest.TestCase):
                     "answer": "",
                 }
             return {
-                "inline_citations": [{"url": "https://x.com/omx0r/status/2113318190021214360"}],
+                "inline_citations": [{"url": "https://x.com/oatzsa/status/2113318190021214360"}],
                 "answer": "",
             }
 
@@ -270,10 +270,10 @@ class PluginApiTestCase(unittest.TestCase):
         def fake_get(url: str, **_kwargs):
             resp = MagicMock()
             resp.status_code = 200
-            if url == "https://api.fxtwitter.com/omx0r":
+            if url == "https://api.fxtwitter.com/oatzsa":
                 resp.json.return_value = SAMPLE_FX_PROFILE
             elif "r.jina.ai" in url:
-                resp.text = "https://x.com/omx0r/status/2113318190021214360"
+                resp.text = "https://x.com/oatzsa/status/2113318190021214360"
             elif "2113318190021214360" in url:
                 resp.json.return_value = SAMPLE_FX_TWEET
             elif "2113790708091851007" in url:
@@ -286,16 +286,16 @@ class PluginApiTestCase(unittest.TestCase):
         mock_requests_get.side_effect = fake_get
 
         # By default enable_x_search is False so paid x_search is not invoked
-        default_summary = plugin_api.summary(handle="omx0r", mode="free", refresh=True)
+        default_summary = plugin_api.summary(handle="oatzsa", mode="free", refresh=True)
         self.assertTrue(default_summary["ok"])
         mock_xsearch.assert_not_called()
 
         # Opting in via enable_x_search=True enables x_search enrichment
         plugin_api.update_config({"enable_x_search": True})
-        summary = plugin_api.summary(handle="omx0r", mode="free", refresh=True)
+        summary = plugin_api.summary(handle="oatzsa", mode="free", refresh=True)
         self.assertTrue(summary["ok"])
         self.assertEqual(summary["cost_incurred"], "$0.00")
-        self.assertEqual(summary["account"]["username"], "omx0r")
+        self.assertEqual(summary["account"]["username"], "oatzsa")
         self.assertEqual(summary["account"]["followers_count"], 690)
         self.assertTrue(summary["account"]["profile_image_url"].endswith("_400x400.jpg"))
         self.assertEqual(summary["posts"]["count"], 1)
@@ -307,7 +307,7 @@ class PluginApiTestCase(unittest.TestCase):
         self.assertEqual(len(summary["history"]), 1)
 
         # Second call without refresh should hit the fast TTL snapshot cache
-        cached_summary = plugin_api.summary(handle="omx0r", mode="auto", refresh=False)
+        cached_summary = plugin_api.summary(handle="oatzsa", mode="auto", refresh=False)
         self.assertTrue(cached_summary["cached"])
         self.assertEqual(cached_summary["account"]["followers_count"], 690)
 
@@ -323,12 +323,12 @@ class PluginApiTestCase(unittest.TestCase):
         }
         mock_free_acct.return_value = {
             "ok": True,
-            "username": "omx0r",
+            "username": "oatzsa",
             "followers_count": 690,
             "source_mode": "free",
             "cost_incurred": "$0.00",
         }
-        acct = plugin_api._fetch_account_live_v2("omx0r")
+        acct = plugin_api._fetch_account_live_v2("oatzsa")
         self.assertTrue(acct["ok"])
         self.assertEqual(acct["source_mode"], "free_fallback")
         self.assertEqual(acct["cost_incurred"], "$0.00")
@@ -336,12 +336,12 @@ class PluginApiTestCase(unittest.TestCase):
 
     def test_normalize_external_url_upgrades_domains_and_rejects_unsafe_schemes(self) -> None:
         self.assertEqual(
-            plugin_api._normalize_external_url({"display_url": "omxhub.com", "url": "https://omxhub.com"}),
-            "https://omxhub.com",
+            plugin_api._normalize_external_url({"display_url": "oatz.sa", "url": "https://oatz.sa"}),
+            "https://oatz.sa",
         )
         self.assertEqual(
-            plugin_api._normalize_external_url({"display_url": "omxhub.com"}),
-            "https://omxhub.com",
+            plugin_api._normalize_external_url({"display_url": "oatz.sa"}),
+            "https://oatz.sa",
         )
         self.assertIsNone(plugin_api._normalize_external_url("javascript:alert(1)"))
         self.assertIsNone(plugin_api._normalize_external_url("data:text/html,hi"))
@@ -356,26 +356,26 @@ class PluginApiTestCase(unittest.TestCase):
     def test_hidden_handles_filtering_and_manual_unhide_on_switch(self, mock_xurl: MagicMock) -> None:
         mock_xurl.return_value = {
             "available": True,
-            "apps": [{"name": "omx0r-xurl", "is_default": True, "oauth2_handle": "omx0r"}],
-            "default_app": "omx0r-xurl",
-            "handles": ["omx0r", "NousResearch"],
-            "primary_handle": "omx0r",
+            "apps": [{"name": "oatzsa-xurl", "is_default": True, "oauth2_handle": "oatzsa"}],
+            "default_app": "oatzsa-xurl",
+            "handles": ["oatzsa", "NousResearch"],
+            "primary_handle": "oatzsa",
             "has_bearer": False,
         }
-        # Hide omx0r -> active handle must switch to NousResearch
-        plugin_api.update_config({"hidden_handles": ["omx0r"]})
+        # Hide oatzsa -> active handle must switch to NousResearch
+        plugin_api.update_config({"hidden_handles": ["oatzsa"]})
         st1 = plugin_api.status()
         self.assertEqual(st1["handle"], "NousResearch")
-        self.assertNotIn("omx0r", st1["available_handles"])
-        self.assertIn("omx0r", st1["hidden_handles"])
+        self.assertNotIn("oatzsa", st1["available_handles"])
+        self.assertIn("oatzsa", st1["hidden_handles"])
 
-        # Explicitly saving handle="omx0r" must unhide it automatically
-        res = plugin_api.update_config({"handle": "omx0r"})
-        self.assertEqual(res["config"]["handle"], "omx0r")
-        self.assertNotIn("omx0r", res["config"]["hidden_handles"])
+        # Explicitly saving handle="oatzsa" must unhide it automatically
+        res = plugin_api.update_config({"handle": "oatzsa"})
+        self.assertEqual(res["config"]["handle"], "oatzsa")
+        self.assertNotIn("oatzsa", res["config"]["hidden_handles"])
         st2 = plugin_api.status()
-        self.assertEqual(st2["handle"], "omx0r")
-        self.assertIn("omx0r", st2["available_handles"])
+        self.assertEqual(st2["handle"], "oatzsa")
+        self.assertIn("oatzsa", st2["available_handles"])
 
 
 if __name__ == "__main__":
