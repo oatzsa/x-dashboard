@@ -415,7 +415,7 @@
       <p>Interactive live preview — click any profile preset or chart bar below to experience X Dashboard in 100% Free Mode ($0.00).</p>
     </div>
     <div class="preset-switcher">
-      <button class="preset-btn active" onclick="selectProfile('omx0r')" id="btn-omx0r">@omx0r (Auto-Linked · xurl)</button>
+      <button class="preset-btn active" onclick="selectProfile('oatzsa')" id="btn-oatzsa">@oatzsa (Auto-Linked · xurl)</button>
       <button class="preset-btn" onclick="selectProfile('NousResearch')" id="btn-NousResearch">@NousResearch (Public Free Mode)</button>
     </div>
   </section>
@@ -437,7 +437,7 @@
           <div class="xd-pill-group">
             <span class="xd-autolink-pill" id="demo-autolink-pill">
               <span class="xd-pulse-dot"></span>
-              <span id="demo-autolink-text">● Auto-Linked via Hermes (xurl OAuth2 · @omx0r)</span>
+              <span id="demo-autolink-text">● Auto-Linked via Hermes (xurl OAuth2 · @oatzsa)</span>
             </span>
             <span class="xd-zero-cost-badge">⚡ $0.00 Free Mode Active</span>
           </div>
@@ -456,7 +456,7 @@
             </div>
             <div>
               <h2 class="xd-display-name" id="demo-name">Omar 🪽</h2>
-              <a class="xd-handle-link" id="demo-handle" href="https://x.com/omx0r" target="_blank" rel="noreferrer">@omx0r ↗</a>
+              <a class="xd-handle-link" id="demo-handle" href="https://x.com/oatzsa" target="_blank" rel="noreferrer">@oatzsa ↗</a>
             </div>
           </div>
           <div class="preset-switcher">
@@ -545,7 +545,7 @@
       <div class="xd-panel">
         <div class="xd-kpi-top">
           <strong>👑 #1 Top Performing Post Spotlight</strong>
-          <a href="https://x.com/omx0r" target="_blank" rel="noreferrer" style="color:#38bdf8;font-size:12px;text-decoration:none;">Open on X ↗</a>
+          <a href="https://x.com/oatzsa" target="_blank" rel="noreferrer" style="color:#38bdf8;font-size:12px;text-decoration:none;">Open on X ↗</a>
         </div>
         <div class="xd-post-card" id="demo-spotlight">
           <p style="margin:0;font-size:13.5px;line-height:1.55;" id="demo-spotlight-text">
@@ -565,11 +565,11 @@
 
   <script>
     const PROFILES = {
-      omx0r: {
+      oatzsa: {
         name: "Omar 🪽",
-        handle: "omx0r",
+        handle: "oatzsa",
         avatar: "O",
-        autolink: "● Auto-Linked via Hermes (xurl OAuth2 · @omx0r)",
+        autolink: "● Auto-Linked via Hermes (xurl OAuth2 · @oatzsa)",
         bio: "Building autonomous AI agents, clinical 3D visualization & open-source Hermes plugins.",
         followers: "1,480",
         ratio: "3.61x Ratio",
@@ -621,7 +621,7 @@
       }
     };
 
-    let currentKey = "omx0r";
+    let currentKey = "oatzsa";
     let selectedBar = 7;
 
     function renderChart() {
@@ -656,7 +656,7 @@
     function selectProfile(key) {
       currentKey = key;
       selectedBar = PROFILES[key].posts.length - 1;
-      document.getElementById("btn-omx0r").classList.toggle("active", key === "omx0r");
+      document.getElementById("btn-oatzsa").classList.toggle("active", key === "oatzsa");
       document.getElementById("btn-NousResearch").classList.toggle("active", key === "NousResearch");
       const p = PROFILES[key];
       document.getElementById("demo-avatar").textContent = p.avatar;
